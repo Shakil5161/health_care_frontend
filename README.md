@@ -13,3 +13,11 @@ Part-2
 3. Completing Login Form Handling
 4. Login and Register Form Error Handling And Data Validations
 5. Fixing The Issues In Register Patient Zod Schema
+
+Part-3
+
+1. Setting Token in Cookies Using NextJS Cookies
+2. Type Definitions & Route Configuration in Proxy File
+3. Helper Functions For Route Protections in Proxy File
+4. Protecting and Authorizing the pages with Main Proxy Function 
+5. Redirecting Unauthenticated Users To Target Route After Login
