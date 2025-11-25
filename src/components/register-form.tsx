@@ -2,7 +2,9 @@
 "use client";
 
 import { registerPatient } from "@/services/auth/registerPatient";
-import { useActionState } from "react";
+import Link from "next/link";
+import { useActionState, useEffect } from "react";
+import { toast } from "sonner";
 import { Button } from "./ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "./ui/field";
 import { Input } from "./ui/input";
@@ -24,6 +26,12 @@ const RegisterForm = () => {
       return null;
     }
   };
+
+  useEffect(() => {
+    if (state && !state.success && state.message) {
+      toast.error(state.message);
+    }
+  }, [state]);
 
   return (
     <form action={formAction}>
@@ -108,9 +116,9 @@ const RegisterForm = () => {
             </Button>
             <FieldDescription className="px-6 text-center">
               Already have an account?{" "}
-              <a href="/login" className="text-blue-600 hover:underline">
+              <Link href="/login" className="text-blue-600 hover:underline">
                 Sign in
-              </a>
+              </Link>
             </FieldDescription>
           </Field>
         </FieldGroup>

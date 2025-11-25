@@ -1,6 +1,7 @@
 "use server"
 
 import z from "zod";
+import { loginUser } from "./loginUser";
 
 const registerValidationZodSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -22,7 +23,7 @@ const registerValidationZodSchema = z.object({
 export const registerPatient = async (_currentState: any, formData: any): Promise<any> => {
     try {
         
-        console.log(formData.get("address"))
+        console.log(_currentState,"_currentState")
         const validationData = {
             name: formData.get("name"),
             address: formData.get("address"),
@@ -32,7 +33,6 @@ export const registerPatient = async (_currentState: any, formData: any): Promis
         }
 
         const validatedFields = registerValidationZodSchema.safeParse(validationData)
-        console.log(validatedFields, "val")
 
         if (!validatedFields.success) {
             return {
@@ -62,14 +62,23 @@ export const registerPatient = async (_currentState: any, formData: any): Promis
         const res = await fetch("http://localhost:5000/api/v1/user/create-patient", {
             method: "POST",
             body: newFormData,
-        }).then(res => res.json())
+        })
+        
+        const result = await res.json()
 
-        console.log(res, 'res')
+        if(result.success){
+            await loginUser(_currentState, formData)
+        }
 
-        return res;
+        return result;
 
-    } catch (error) {
-        console.log(error)
-        return { error: "Registration failed"}
+    } catch (error: any) {
+        // Re-throw NEXT_REDIRECT errors so Next.js can handle them
+        if (error?.digest?.startsWith('NEXT_REDIRECT')) {
+            throw error;
+        }
+        console.log(error);
+        return { success: false, message: `${process.env.NODE_ENV === 'development' ? error.message : "Registration Failed. You might have entered incorrect email or password."}` };
+    
     }
 }

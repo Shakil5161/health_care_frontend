@@ -2,7 +2,9 @@
 "use client";
 
 import { loginUser } from "@/services/auth/loginUser";
-import { useActionState } from "react";
+import Link from "next/link";
+import { useActionState, useEffect } from "react";
+import { toast } from "sonner";
 import { Button } from "./ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "./ui/field";
 import { Input } from "./ui/input";
@@ -18,6 +20,12 @@ const LoginForm = ({ redirect }: { redirect?: string }) => {
             return null;
         }
     }
+
+    useEffect(() => {
+      if (state && !state.success && state.message) {
+        toast.error(state.message);
+      }
+    }, [state]);
 
     console.log(state,'state');
   return (
@@ -67,17 +75,17 @@ const LoginForm = ({ redirect }: { redirect?: string }) => {
 
             <FieldDescription className="px-6 text-center">
               Don&apos;t have an account?{" "}
-              <a href="/register" className="text-blue-600 hover:underline">
+              <Link href="/register" className="text-blue-600 hover:underline">
                 Sign up
-              </a>
+              </Link>
             </FieldDescription>
             <FieldDescription className="px-6 text-center">
-              <a
+              <Link
                 href="/forget-password"
                 className="text-blue-600 hover:underline"
               >
                 Forgot password?
-              </a>
+              </Link>
             </FieldDescription>
           </Field>
         </FieldGroup>
